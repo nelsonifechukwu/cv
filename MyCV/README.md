@@ -23,8 +23,7 @@ MyCV/
     ├── projects.tex
     ├── skills.tex
     ├── certifications.tex
-    ├── leadership.tex
-    ├── volunteering.tex
+    ├── service-leadership.tex # Service & Leadership
     ├── awards.tex
     ├── media.tex
     └── interests.tex
