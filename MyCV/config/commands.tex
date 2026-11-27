@@ -1,20 +1,27 @@
 % Custom CV entry commands
 
-% Two-column entry: role, org, location flow on the left (wrap safely); date right-aligned.
+% Two-column entry: "Role, Org, Location" flows on the left (location in red); date right-aligned.
+% The date column is sized to the date's own width, so dates never wrap in any font.
+\newlength{\cvdatewidth}
 \newcommand{\entrytitle}[4]{%
+    \settowidth{\cvdatewidth}{#4}%
     \noindent%
-    \begin{minipage}[t]{0.77\textwidth}\raggedright\textbf{#1}, #2, #3\end{minipage}%
+    \begin{minipage}[t]{\dimexpr\textwidth-\cvdatewidth-1em\relax}\raggedright\textbf{#1,} #2, \textcolor{accent}{\mbox{#3}}\end{minipage}%
     \hfill%
-    \begin{minipage}[t]{0.21\textwidth}\raggedleft #4\end{minipage}%
+    \begin{minipage}[t]{\cvdatewidth}\raggedleft #4\end{minipage}%
 }
 
 % Entry with date only (no location) -- used for projects.
 \newcommand{\entrytitlend}[3]{%
+    \settowidth{\cvdatewidth}{#3}%
     \noindent%
-    \begin{minipage}[t]{0.77\textwidth}\raggedright\textbf{#1}, #2\end{minipage}%
+    \begin{minipage}[t]{\dimexpr\textwidth-\cvdatewidth-1em\relax}\raggedright\textbf{#1}, #2\end{minipage}%
     \hfill%
-    \begin{minipage}[t]{0.21\textwidth}\raggedleft #3\end{minipage}%
+    \begin{minipage}[t]{\cvdatewidth}\raggedleft #3\end{minipage}%
 }
+
+% Red "[LINK]" tag for inline links: \href{url}{\linktag}
+\newcommand{\linktag}{\textcolor{accent}{[LINK]}}
 
 \newlist{details}{itemize}{1}
 \setlist[details]{
@@ -26,4 +33,17 @@
     parsep=0pt
 }
 
-\newcommand{\sectiontitle}[1]{\vspace{1mm}{\noindent\textbf{#1}}\vspace{1.5mm}\hrule\vspace{1mm}}
+% Section heading: ALL CAPS, bold; the first three letters of the first word
+% (and of the word after "\&") in red; grey rule underneath.
+% Usage is unchanged: \sectiontitle{Service \& Leadership}
+\makeatletter
+\def\cv@word#1{\cv@redthree#1\@nil}
+\def\cv@redthree#1#2#3#4\@nil{\textcolor{accent}{\MakeUppercase{#1#2#3}}\MakeUppercase{#4}}
+\def\cv@second#1\&{\cv@word{#1}}
+\def\cv@split#1\&#2\@nil{%
+    \def\cv@rest{#2}%
+    \ifx\cv@rest\@empty\cv@word{#1}\else\cv@word{#1}\& \cv@second#2\fi}
+\newcommand{\sectiontitle}[1]{%
+    \vspace{1mm}{\noindent\textbf{\cv@split#1\&\@nil}}\par\vspace{0.6mm}%
+    {\color{rulegrey}\hrule height 0.5pt}\vspace{1mm}}
+\makeatother

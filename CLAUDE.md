@@ -34,7 +34,7 @@ This repository is Elijah Nelson's CV system. This file is the **single source o
 - No tables, multi-column layouts, text boxes, images, logos, skill-rating bars, or contact details inside headers/footers. Simple horizontal rules are fine.
 - Never use hidden/white/zero-opacity text — modern ATS auto-rejects it as fraud.
 - Mirror the job description's exact terminology (only for skills the candidate genuinely has) in the summary, the skills section, and the first bullet of relevant roles.
-- Keep ATS-extraction hardening in the template (`\pdfgentounicode=1`, T1 fontenc, lmodern).
+- Keep ATS-extraction hardening in the template (`\pdfgentounicode=1`, T1 fontenc, lmodern). Colour is limited to the red accent on section-heading prefixes, locations, and [LINK] tags; it is decorative only and never carries meaning.
 
 ## Tailoring rules (applied automatically per application)
 
